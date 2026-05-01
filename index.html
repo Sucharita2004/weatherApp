@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weather app</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="app container">
+        <h1 class="text-center pt-3">Current Weather</h1>
+        <div class="search-box d-flex justify-content-center align-items-center pt-5">
+            <input type="text" class="form-control w-25" placeholder="Enter city..." id="city" />
+
+        </div>
+        <div class="d-flex justify-content-center align-items-center py-4 ">
+            <div class="d-grid gap-2 col-3 mx-auto">
+                <button class="btn btn-primary" type="button" onclick="fetchWeather()">Button</button>
+            </div>
+        </div>
+
+        <div class=" text-center">
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="border p-4">
+                        <h4>Description</h4>
+                        <p id="haze"></p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="border p-4">
+                        <h4>Temperature</h4>
+                        <p id="temp"></p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="border p-4">
+                        <h4>Max Temperarure</h4>
+                        <p id="maxTemp"></p>
+                    </div>
+                </div>
+
+
+                <div class="col-md-4">
+                    <div class="border p-4">
+                        <h4>Min Temperature</h4>
+                        <p id="minTemp"></p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="border p-4">
+                        <h4>Humidity</h4>
+                        <p id="humidity"></p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="border p-4">
+                        <h4>Sunrise</h4>
+                        <p id="sunrise"></p>
+                    </div>
+                </div>
+
+
+                <div class="col-md-4">
+                    <div class="border p-4">
+                        <h4>Sunset</h4>
+                        <p id="sunset"></p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="border p-4">
+                        <h4>Country</h4>
+                        <p id="country"></p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="border p-4">
+                        <h4>Pressure</h4>
+                        <p id="pressure"></p>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+    </div>
+
+    <div>
+        <h2 class="text-center pt-3">5 Day Forecast</h2>
+        <ul id="forecast"></ul>
+    </div>
+
+    <script>
+        const apiKeys = "98044ebf05331d265376f57349559dcf";
+
+        function formatTime(timestamp) {
+            return new Date(timestamp * 1000).toLocaleTimeString();
+        }
+
+        async function fetchWeather() {
+
+            try {
+
+                let city = document.getElementById("city").value;
+                let haze = document.getElementById("haze");
+                let temp = document.getElementById("temp");
+                let maxTemp = document.getElementById("maxTemp");
+                let minTemp = document.getElementById("minTemp");
+                let humidity = document.getElementById("humidity");
+                let sunrise = document.getElementById("sunrise");
+                let sunset = document.getElementById("sunset");
+                let country = document.getElementById("country");
+                let pressure = document.getElementById("pressure");
+
+                const weatherUrl = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKeys}`);
+
+                const forecastUrl = await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKeys}&units=metric`);
+
+                const convert = await weatherUrl.json();
+
+                const convertForecast = await forecastUrl.json();
+                // console.log(convertForecast);
+
+                let description = convert.weather.map((item) =>
+                    item.description
+                );
+
+                haze.innerText = `${description}`;
+
+
+                temp.innerText = `${convert.main.temp}`;
+                maxTemp.innerText = `${(convert.main.temp_max)} °C`;
+                minTemp.innerText = `${convert.main.temp_min}`;
+                minTemp.innerText = `${convert.main.temp_min}`;
+                humidity.innerText = `${convert.main.humidity} %`;
+                sunrise.innerText = `${formatTime(convert.sys.sunrise)}`;
+                sunset.innerText = `${formatTime(convert.sys.sunset)}`;
+                country.innerText = `${convert.sys.country}`;
+                pressure.innerText = `${convert.main.pressure} hPa`;
+
+                // console.log(convert);
+
+
+
+                //forecast
+                const forecastDiv = document.getElementById("forecast");
+                forecastDiv.innerHTML = "";
+
+                const unicDays = [];
+
+                convertForecast.list.forEach((item) => {
+                    const date = new Date(item.dt * 1000).getDate();
+
+                    if (!unicDays.includes(date) && unicDays.length < 5) {
+                        unicDays.push(date);
+
+                        let div = document.createElement("div");
+                       div.className = "card";
+
+                        div.innerHTML = `
+                
+                  <h4 class="text-center ">${new Date(item.dt * 1000).toLocaleDateString()}</h4>
+                <p class="text-center">${item.weather[0].description}</p>
+                <p class="text-center"> ${item.main.temp}</p>
+
+
+                `;
+
+                console.log(new Date(item.dt * 1000).toLocaleDateString());
+                console.log(item.weather[0].description);
+                console.log(item.main.temp);
+                
+                
+
+                forecastDiv.appendChild(div);
+                
+            }
+
+                });
+            } catch (error) {
+                console.error("error", error);
+                alert("City not found!");
+            }
+        }
+
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
