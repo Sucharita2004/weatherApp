@@ -169,26 +169,25 @@
                         unicDays.push(date);
 
                         let div = document.createElement("div");
-                       div.className = "card";
+                        div.className = "card";
 
                         div.innerHTML = `
                 
-                  <h4 class="text-center ">${new Date(item.dt * 1000).toLocaleDateString()}</h4>
-                <p class="text-center">${item.weather[0].description}</p>
-                <p class="text-center"> ${item.main.temp}</p>
-
-
+                  <h4 class="text-center  ">${new Date(item.dt * 1000).toLocaleDateString()}</h4>
+                <p class="text-center ">${item.weather[0].description}</p>
+                <p class="text-center "> ${item.main.temp}</p>
+                
                 `;
 
-                console.log(new Date(item.dt * 1000).toLocaleDateString());
-                console.log(item.weather[0].description);
-                console.log(item.main.temp);
-                
-                
+                        console.log(new Date(item.dt * 1000).toLocaleDateString());
+                        console.log(item.weather[0].description);
+                        console.log(item.main.temp);
 
-                forecastDiv.appendChild(div);
-                
-            }
+
+
+                        forecastDiv.appendChild(div);
+
+                    }
 
                 });
             } catch (error) {
