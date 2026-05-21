@@ -107,3 +107,58 @@ p {
 .card{
     padding: 20px 40px;
 }
+
+
+@media (max-width: 576px){
+
+    h1{
+        font-size: 28px;
+    }
+
+    h2{
+        font-size: 24px;
+    }
+
+    .weather-card{
+        padding: 25px 15px !important;
+    }
+
+    .weather-card h4{
+        font-size: 20px;
+    }
+
+    .weather-card p{
+        font-size: 16px;
+    }
+
+    .form-control-lg{
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 577px) and (max-width: 991px){
+
+    .weather-card h4{
+        font-size: 21px;
+    }
+
+    .weather-card p{
+        font-size: 17px;
+    }
+}
+
+
+@media (min-width: 1400px){
+
+    .container{
+        max-width: 1350px;
+    }
+
+    .weather-card h4{
+        font-size: 24px;
+    }
+
+    .weather-card p{
+        font-size: 20px;
+    }
+}
